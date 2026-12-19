@@ -26,13 +26,6 @@ for(const [name,short,detail] of catalog){
 
 }
 byId('pick').onclick=()=>{gallery.close();openQuote(activeModel)};
-function menu(open){
- byId('menu').classList.toggle('visible',open);
- byId('toggle').setAttribute('aria-expanded',open);
-}
-byId('toggle').onclick=()=>menu(!byId('menu').classList.contains('visible'));
-document.querySelectorAll('header a').forEach(a=>a.onclick=()=>menu(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 for(const d of [gallery]){
  d.querySelector('.close').onclick=()=>d.close();
  d.addEventListener('click',e=>{

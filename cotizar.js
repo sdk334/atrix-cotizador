@@ -6,13 +6,6 @@ const catalog = [
   ['Luna','Luna y estrellas en tono vino.','Dos solapas con motivos celestes y tarjeta de 12 × 17 cm a doble cara.'],
   ['Dalia','Encaje floral con bolsillo interior.','Carpeta con invitación de 12 × 17 cm y tarjetas de información y confirmación.']
 ];
-function menu(open){
- byId('menu').classList.toggle('visible',open);
- byId('toggle').setAttribute('aria-expanded',open);
-}
-byId('toggle').onclick=()=>menu(!byId('menu').classList.contains('visible'));
-document.querySelectorAll('header a').forEach(a=>a.onclick=()=>menu(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 const form=byId('request'),fields=form.elements,params=new URLSearchParams(location.search);
 const wedding=params.get('tipo')!=='svg',book=byId('book'),desk=document.querySelector('.desk');
 const prefersStill=matchMedia('(prefers-reduced-motion: reduce)');
