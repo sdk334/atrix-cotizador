@@ -12,8 +12,8 @@
 <link rel="icon" href="./icon.svg">
 <link rel="stylesheet" href="./estilo.css">
 <link rel="preload" href="./media/titulo-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./lateral.css">
-<script src="./lateral.js" defer></script>
+<link rel="stylesheet" href="./lateral.css?v=2">
+<script src="./lateral.js?v=2" defer></script>
 <script src="./taller.js?v=3" defer></script>
 </head>
 <body>
@@ -34,14 +34,15 @@
 <div id="shade" hidden></div>
 <div class="rail" id="menu">
 <div class="signature"><a class="logo" href="#inicio" aria-label="atrix, inicio"><img alt="atrix" src="./media/atrix.svg"></a><button type="button" id="hideMenu" aria-label="Cerrar menú"><svg><use href="#close"/></svg></button></div>
+<button id="expandRail" type="button" aria-expanded="false" aria-controls="menu" aria-label="Expandir menú" title="Expandir menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 <div class="ornament" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 0Q9 9 18 9Q9 9 9 18Q9 9 0 9Q9 9 9 0" fill="currentColor" stroke="none"/></svg></div>
 <nav aria-label="Principal">
-<a data-section="inicio" href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z"/></svg>Inicio</a>
-<a data-section="cotizar" href="./cotizar.html"><svg><use href="#pen"/></svg>Cotizar</a>
-<a data-section="invitaciones" href="#invitaciones"><svg><use href="#envelope"/></svg>Invitaciones</a>
-<a data-section="proceso" href="#proceso"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.25 9.1c.34-3.23 5.65-3.45 5.65.03 0 2.09-2.9 2.22-2.9 4.34M12 17h.01"/></svg>Cómo funciona</a>
+<a data-section="inicio" href="#inicio" title="Inicio" aria-label="Inicio"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z"/></svg><span>Inicio</span></a>
+<a data-section="cotizar" href="./cotizar.html" title="Cotizar" aria-label="Cotizar"><svg><use href="#pen"/></svg><span>Cotizar</span></a>
+<a data-section="invitaciones" href="#invitaciones" title="Invitaciones" aria-label="Invitaciones"><svg><use href="#envelope"/></svg><span>Invitaciones</span></a>
+<a data-section="proceso" href="#proceso" title="Cómo funciona" aria-label="Cómo funciona"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.25 9.1c.34-3.23 5.65-3.45 5.65.03 0 2.09-2.9 2.22-2.9 4.34M12 17h.01"/></svg><span>Cómo funciona</span></a>
 </nav>
-<a class="chat" href="https://m.me/1558994167288744" target="_blank" rel="noopener noreferrer"><svg><use href="#messenger"/></svg>Messenger</a>
+<a class="chat" href="https://m.me/1558994167288744" target="_blank" rel="noopener noreferrer" title="Messenger" aria-label="Messenger"><svg><use href="#messenger"/></svg><span>Messenger</span></a>
 </div>
 </header>
 <main id="inicio">
