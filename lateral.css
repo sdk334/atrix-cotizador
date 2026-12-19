@@ -4,7 +4,7 @@ body{padding-left:var(--rail)}
 .lateral{position:static;border:0}
 .rail,.compact{color:#fff6e4;background:#091b26}
 .rail{position:fixed;z-index:20;inset:0 auto 0 0;width:var(--sidebar);display:flex;flex-direction:column;padding:clamp(30px,6vh,64px) 20px 30px;border-right:1px solid #ffffff21;overflow:auto;overscroll-behavior:contain}
-.lateral .logo,footer .logo{margin:0;display:block;width:132px;line-height:0}
+.lateral .logo,footer .logo{margin:0;display:block;width:44px;line-height:0}
 .logo img{width:100%;display:block;height:auto}
 .signature{display:flex;justify-content:center;align-items:center}
 .ornament{color:#eac78a;display:flex;align-items:center;gap:10px;margin:32px 13px 29px}
@@ -24,9 +24,7 @@ footer .logo{width:96px}
  .rail{padding:31px 13px 26px;overflow-x:hidden;transition:width .22s ease,box-shadow .22s ease}
  .rail:not(.visible){width:var(--rail)}
  .rail.visible{box-shadow:8px 0 24px #06141d22}
- .signature{height:38px;flex:none}
- .signature .logo{transition:width .22s ease}
- .rail:not(.visible) .signature .logo{width:54px;flex:none}
+ .signature{flex:none}
  .rail:not(.visible) a span,.ornament{display:none}
  #expandRail{display:grid;place-items:center;flex:none;width:48px;height:44px;border-radius:8px;color:#fff6e4;align-self:center;margin:18px 0 14px}
  #expandRail:hover{color:var(--sand);background:#ffffff10}
@@ -65,7 +63,6 @@ footer .logo{width:96px}
 @media(max-width:1050px){
  body{padding-left:0}
  .compact{display:flex;align-items:center;gap:21px;padding:0 5%;height:62px;border-bottom:1px solid #ffffff1a}
- .compact .logo{width:100px}
  .lateral #toggle,#hideMenu{display:grid;place-items:center;color:#fff6e4;width:42px;height:42px;border-radius:6px}
  .lateral #toggle{margin-left:-9px}
  #toggle svg{width:23px;height:23px}
@@ -73,7 +70,6 @@ footer .logo{width:96px}
  .rail{width:min(290px,88vw);padding:22px 23px 26px;visibility:hidden;transform:translateX(-101%);transition:transform .28s ease,visibility 0s .28s}
  .rail.visible{visibility:visible;transform:none;transition-delay:0s}
  .signature{justify-content:space-between;padding:0 0 0 13px}
- .signature .logo{width:112px}
  .ornament{margin:21px 12px 22px}
  body.menu-open{overflow:hidden}
  .rail .chat{margin-bottom:env(safe-area-inset-bottom)}
