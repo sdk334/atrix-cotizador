@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotiza tu proyecto · atrix</title>
+<meta name="description" content="Pide una cotización a atrix por Messenger. Diseños SVG a medida, corte láser e invitaciones de boda personalizadas en CDMX y Estado de México.">
+<meta name="theme-color" content="#091b26">
+<meta property="og:title" content="atrix · Del boceto a la realidad">
+<meta property="og:description" content="Cotiza diseños SVG, corte láser e invitaciones de boda con el taller.">
+<meta property="og:image" content="https://sdk334.github.io/atrix-cotizador/media/taller.webp">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./estilo.css">
+<link rel="preload" href="./media/titulo-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./cotizar.css?v=2">
+<script src="./cotizar.js?v=2" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="messenger" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 1.5C5.8 1.5 1.5 6 1.5 11.6c0 3.2 1.4 5.9 3.8 7.8l.1 2.5c0 .6.6.9 1.1.7l2.9-1.3c.8.2 1.7.3 2.6.3 6.2 0 10.5-4.4 10.5-10S18.2 1.5 12 1.5ZM5.4 15l5.1-6.2c.3-.4.9-.5 1.4-.2l3.1 2.3 3.6-2.3-4.8 6.2c-.4.5-.9.5-1.4.2l-3.2-2.4Z"/></symbol>
+<symbol id="pen" viewBox="0 0 40 40"><path d="M5 35 10 13l13-5 9 9-5 13-22 5Zm0 0 11.8-11.8M22 9l5-5 9 9-5 5"/><circle cx="19" cy="21" r="3.3"/></symbol>
+<symbol id="envelope" viewBox="0 0 40 40"><path d="M4 16v19h32V16L20 4 4 16Zm0 0 16 11 16-11M4 35l12-11m8 0 12 11"/><path d="M20 20c-10-6-2-10 0-6 2-4 10 0 0 6Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</svg>
+<header id="inicio"><div class="wrap bar">
+<a class="logo" href="./index.html#inicio" aria-label="atrix, inicio">atrix</a>
+<nav id="menu"><a href="./cotizar.html">Cotizar</a><a href="./index.html#invitaciones">Invitaciones</a><a href="./index.html#proceso">Cómo funciona</a></nav>
+<a class="chat" href="https://m.me/1558994167288744" target="_blank" rel="noopener noreferrer"><svg><use href="#messenger"/></svg>Messenger</a>
+<button id="toggle" aria-label="Menú" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button>
+</div></header>
+<main class="workspace wrap">
+<div class="trail"><a href="./index.html#cotizar"><svg><use href="#arrow"/></svg>Volver al inicio</a>
+<div class="switch"><a href="./cotizar.html?tipo=boda" id="weddingLink"><svg><use href="#envelope"/></svg>Invitaciones</a>
+<a href="./cotizar.html?tipo=svg" id="svgLink"><svg><use href="#pen"/></svg>Diseño SVG</a></div></div>
+<div class="layout">
+<section id="preview" aria-label="Vista previa">
+<div id="studio">
+<div class="desk">
+<div class="sprig"></div>
+<div id="book" class="book" aria-hidden="true">
+ <div class="backboard paper"></div>
+ <div class="insert">
+ <div class="printed">
+ <svg viewBox="0 0 120 170" class="calligraphy" xmlns="http://www.w3.org/2000/svg">
+ <g class="full">
+ <text x="60" y="36" font-size="3.5" letter-spacing="1.4">NUESTRA BODA</text>
+ <text x="60" y="46" class="fine" font-size="5.4">Nos encantaría celebrar contigo</text>
+ <text x="60" y="111" font-size="3.6" letter-spacing="1.2" id="weekday"></text>
+ <text x="60" y="122" class="fine" font-size="7.4" id="eventText"></text>
+ <path class="dateMark" d="M43 131h12M65 131h12" stroke="#b18b50" stroke-width=".3"/><path class="dateMark" d="M60 129l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z" fill="#b18b50"/>
+ <text x="60" y="143" font-size="6.2" id="venueText" class="fine"></text>
+ </g>
+ <text x="60" y="67" id="firstText" font-size="17"></text>
+ <text x="60" y="80" font-size="8" class="amp">&amp;</text>
+ <text x="60" y="96" id="lastText" font-size="17"></text>
+ </svg>
+ </div></div>
+ <div class="flap right">
+ <div class="panel paper"></div>
+ <div class="inside">
+  <div class="slip information">Información</div>
+  <div class="slip rsvp">Confirmación</div>
+  <div class="pocket"><div class="paper"></div></div>
+ </div>
+ </div>
+ <div class="flap left"><div class="panel paper"></div><div class="pearl"></div></div>
+</div>
+</div>
+<div class="blueprint" hidden>
+<svg viewBox="0 0 420 340" id="trace" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g class="guides" stroke-dasharray="4 4"><path d="M210 6v295M60 159H360"/><circle cx="210" cy="159" r="117"/></g>
+<g class="laser" stroke-linecap="round" pathLength="1">
+<path d="M196 46a14 14 0 0 1 28 0A114 114 0 1 1 196 46Z"/>
+<circle cx="210" cy="47" r="6"/><circle cx="210" cy="159" r="104"/>
+<path d="M179 111q31-5 31-33 0 28 31 33-31 5-31 33 0-28-31-33Z"/>
+<path d="M150 123h25m70 0h25M193 214h34"/>
+<path id="vine" d="M210 245q-72-6-81-72m56 67q-6-19-28-25 8 19 28 25m-27-12q4-15-16-29 2 23 16 29m-18-22q8-13-3-28-8 12 3 28m40 32q-16-12-30-3 18 12 30 3m-26-15q-9-18-26-17 6 16 26 17"/>
+<use href="#vine" transform="translate(420 0) scale(-1 1)"/>
+</g>
+<text id="engraving" x="210" y="184" text-anchor="middle" textLength="145" lengthAdjust="spacingAndGlyphs">Valentina</text>
+<path class="guides" d="M96 288v16m0-8h228m0-8v16"/>
+<text id="measure" x="210" y="324" text-anchor="middle">10 × 10 cm</text>
+</svg>
+</div>
+<div class="previewTitle"><span class="statusDot"></span><span id="liveText">Vista previa</span></div>
+<button id="replay" type="button" title="Repetir animación" aria-label="Repetir animación"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+<div class="modes" role="group" aria-label="Vista de invitación">
+<button type="button" data-mode="closed">Cerrada</button>
+<button type="button" data-mode="open">Abierta</button>
+<button type="button" data-mode="detail">Tarjeta</button>
+</div>
+</div>
+<div class="modelInfo"><h2 id="previewName">Dalia</h2><p id="info"></p></div>
+</section>
+<section class="config" id="config">
+<div class="phase"><span id="step"></span><div id="progress" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<h1 id="quoteTitle" tabindex="-1">Invitaciones de boda</h1>
+<form id="request">
+<fieldset id="designFields">
+<label>Modelo<select name="model"><option>Dalia</option><option>Olivo</option><option>Umbral</option><option>Luna</option><option value="">Quiero asesoría</option></select></label>
+<fieldset id="colors"><legend>Color de la cubierta <span id="colorName"></span></legend><div id="swatches"></div></fieldset>
+<div class="pair"><label>Primer nombre<input name="first" placeholder="Elena" maxlength="28"></label><label>Segundo nombre<input name="second" placeholder="Mateo" maxlength="28"></label></div>
+<div class="pair"><label>Fecha de la boda<input type="date" name="event"></label><label>Lugar<input name="venue" maxlength="52" placeholder="Jardín Magnolia"></label></div>
+<p class="hint">Los datos de ejemplo solo aparecen en la vista previa. Puedes dejar los campos en blanco.</p>
+</fieldset>
+<fieldset id="order">
+<fieldset id="svgFields">
+<label>¿Qué necesitas?<select name="task"><option>Diseñar un SVG desde cero</option><option>Vectorizar una imagen</option><option>Ajustar un SVG</option><option>Cortar o grabar mi SVG</option></select></label>
+<label id="fileWrap">Revisar medidas de un SVG <small>Opcional</small><input id="file" type="file" accept=".svg,image/svg+xml"></label>
+<p class="hint" id="fileHint" aria-live="polite">El archivo se lee en tu dispositivo. Adjúntalo en Messenger para que podamos verlo.</p>
+<label>Medidas aproximadas <small>Opcional</small><input maxlength="70" name="size" placeholder="Ej. 15 × 20 cm"></label>
+<label id="material" hidden>Material y grosor <small>Opcional</small><input name="material" maxlength="80" placeholder="Ej. MDF natural de 3 mm"></label>
+</fieldset>
+
+<label id="svgName">Texto del diseño <small>Opcional</small><input name="engrave" maxlength="32" placeholder="Valentina"></label>
+<label id="finish">Presentación<select name="finish"><option>Invitación completa y armada</option><option>Solo cubierta calada</option><option>Quiero comparar opciones</option></select></label>
+<div class="two"><label id="qtyWrap">Cantidad<input name="qty" type="number" min="1" step="1" value="1" required></label>
+<label>Fecha de entrega <small>Opcional</small><input type="date" name="when"></label></div>
+<label id="deliveryWrap">Punto de entrega<select name="delivery"><option>Por acordar</option><option>Metro Indios Verdes</option><option>Metro Línea 5 amarilla</option><option>Mexicable Línea 1 roja</option></select></label>
+<label><span id="describe">Describe tu idea</span><textarea name="notes" maxlength="700" rows="3"></textarea></label>
+<p class="hint">Te confirmaremos el precio y el tiempo de entrega por mensaje.</p>
+
+</fieldset>
+<div class="controls"><button class="back" type="button" id="back">Atrás</button><button class="primary" type="submit"><span id="next">Continuar</span><svg><use href="#arrow"/></svg></button></div>
+</form>
+<div id="review" hidden>
+<p>Copia el texto, pégalo en el chat de atrix y pulsa Enviar. Si tienes un archivo, adjúntalo allí.</p>
+<textarea id="summary" readonly aria-label="Resumen para Messenger"></textarea>
+<button class="primary" id="copy">Copiar solicitud</button>
+<p role="status" id="feedback"></p>
+<a class="primary secondary" target="_blank" rel="noopener noreferrer" href="https://m.me/1558994167288744"><svg><use href="#messenger"/></svg>Abrir Messenger</a>
+<p style="text-align:center;margin-top:12px;font-size:14px">También puedes escribir desde <a style="text-decoration:underline" href="https://www.facebook.com/profile.php?id=61596823786476" target="_blank" rel="noopener noreferrer">Facebook de atrix</a>.</p>
+<button class="edit" id="edit">Editar solicitud</button>
+</div>
+
+</section>
+</div>
+</main>
+</body></html>
