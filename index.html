@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>atrix · Diseño SVG, corte láser e invitaciones de boda</title>
+<meta name="description" content="Pide una cotización a atrix por Messenger. Diseños SVG a medida, corte láser e invitaciones de boda personalizadas en CDMX y Estado de México.">
+<meta name="theme-color" content="#091b26">
+<meta property="og:title" content="atrix · Del boceto a la realidad">
+<meta property="og:description" content="Cotiza diseños SVG, corte láser e invitaciones de boda con el taller.">
+<meta property="og:image" content="https://sdk334.github.io/atrix-cotizador/media/taller.webp">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./estilo.css">
+<link rel="preload" href="./media/titulo-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="./taller.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="messenger" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 1.5C5.8 1.5 1.5 6 1.5 11.6c0 3.2 1.4 5.9 3.8 7.8l.1 2.5c0 .6.6.9 1.1.7l2.9-1.3c.8.2 1.7.3 2.6.3 6.2 0 10.5-4.4 10.5-10S18.2 1.5 12 1.5ZM5.4 15l5.1-6.2c.3-.4.9-.5 1.4-.2l3.1 2.3 3.6-2.3-4.8 6.2c-.4.5-.9.5-1.4.2l-3.2-2.4Z"/></symbol>
+<symbol id="pen" viewBox="0 0 40 40"><path d="M5 35 10 13l13-5 9 9-5 13-22 5Zm0 0 11.8-11.8M22 9l5-5 9 9-5 5"/><circle cx="19" cy="21" r="3.3"/></symbol>
+<symbol id="envelope" viewBox="0 0 40 40"><path d="M4 16v19h32V16L20 4 4 16Zm0 0 16 11 16-11M4 35l12-11m8 0 12 11"/><path d="M20 20c-10-6-2-10 0-6 2-4 10 0 0 6Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</svg>
+<header id="inicio"><div class="wrap bar">
+<a class="logo" href="#inicio" aria-label="atrix, inicio">atrix</a>
+<nav id="menu"><a href="#cotizar">Cotizar</a><a href="#invitaciones">Invitaciones</a><a href="#proceso">Cómo funciona</a></nav>
+<a class="chat" href="https://m.me/1558994167288744" target="_blank" rel="noopener noreferrer"><svg><use href="#messenger"/></svg>Messenger</a>
+<button id="toggle" aria-label="Menú" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap"><div class="copy">
+<p class="eyebrow">Diseño y corte láser</p>
+<h1>Del boceto<br><em>a la realidad.</em></h1>
+<p class="lead">Diseños SVG a medida e invitaciones de boda con detalles que se sienten al tacto.</p>
+<a class="primary" href="#cotizar">Cotizar mi proyecto <svg><use href="#arrow"/></svg></a>
+</div></div></section>
+<section class="wrap choose" id="cotizar">
+<h2>¿Qué quieres cotizar?</h2>
+<div class="choices">
+<button class="choice wood" data-start="svg"><span class="photo"></span><span class="caption"><svg class="sketch"><use href="#pen"/></svg><strong>Diseño SVG</strong><span>Desde una idea, una imagen o tu propio archivo.</span><span class="action">Cotizar diseño <svg><use href="#arrow"/></svg></span></span></button>
+<button class="choice wedding" data-start="boda"><span class="photo"></span><span class="caption"><svg class="sketch"><use href="#envelope"/></svg><strong>Invitaciones de boda</strong><span>Elige el modelo, la cantidad y los acabados.</span><span class="action">Cotizar invitaciones <svg><use href="#arrow"/></svg></span></span></button>
+</div>
+</section>
+<section id="invitaciones" class="catalog"><div class="wrap">
+<p class="eyebrow">Colección de boda</p><h2>Invitaciones caladas</h2>
+<p>Explora cada modelo abierto y cerrado. Personalizamos los nombres, la fecha y los detalles de tu boda.</p>
+<div class="products" id="products"></div>
+</div></section>
+<section class="wrap steps" id="proceso"><h2>Cómo funciona</h2>
+<ol><li><span>01</span><h3>Cuéntanos tu idea</h3><p>Elige tu proyecto y comparte las medidas o la cantidad que necesitas.</p></li>
+<li><span>02</span><h3>Envíanos el resumen</h3><p>Copia tu solicitud y pégala en Messenger. Puedes adjuntar tu archivo o una foto en el chat.</p></li>
+<li><span>03</span><h3>Recibe tu cotización</h3><p>Revisamos los detalles y te confirmamos el precio en pesos y el plazo por mensaje.</p></li></ol>
+<div class="delivery"><svg><use href="#pin"/></svg><p><b>Entregas en persona</b> Indios Verdes, Línea 5 amarilla del Metro y Línea 1 roja del Mexicable. Coordinamos la estación por mensaje.</p></div>
+</section>
+</main>
+<footer><div class="wrap bar"><a class="logo" href="#inicio">atrix</a><a href="https://www.facebook.com/profile.php?id=61596823786476" target="_blank" rel="noopener noreferrer">Ver en Facebook ↗</a><a class="chat" href="https://m.me/1558994167288744" target="_blank" rel="noopener noreferrer"><svg><use href="#messenger"/></svg>Messenger</a></div></footer>
+<dialog id="gallery" aria-labelledby="galleryName"><button class="close" aria-label="Cerrar vista"><svg><use href="#close"/></svg></button><img id="picture" alt=""><div class="galleryText"><div><h3 id="galleryName"></h3><p id="galleryDescription"></p></div><button class="primary" id="pick">Cotizar este modelo <svg><use href="#arrow"/></svg></button></div></dialog>
+<dialog id="quote" aria-labelledby="quoteTitle">
+<button class="close" aria-label="Cerrar cotizador"><svg><use href="#close"/></svg></button>
+<p class="eyebrow" id="step">Solicitud de cotización</p><h2 id="quoteTitle"></h2>
+<form id="request">
+<fieldset id="svgFields">
+<label>¿Qué necesitas?<select name="task"><option>Diseñar un SVG desde cero</option><option>Vectorizar una imagen</option><option>Ajustar un SVG</option><option>Cortar o grabar mi SVG</option></select></label>
+<label id="fileWrap">Revisar medidas de un SVG <small>Opcional</small><input id="file" type="file" accept=".svg,image/svg+xml"></label>
+<p class="hint" id="fileHint" aria-live="polite">El archivo se lee en tu dispositivo. Adjúntalo en Messenger para que podamos verlo.</p>
+<label>Medidas aproximadas <small>Opcional</small><input maxlength="70" name="size" placeholder="Ej. 15 × 20 cm"></label>
+<label id="material" hidden>Material y grosor <small>Opcional</small><input name="material" maxlength="80" placeholder="Ej. MDF natural de 3 mm"></label>
+</fieldset>
+<fieldset id="weddingFields">
+<label>Modelo<select name="model"><option value="">Quiero asesoría</option></select></label>
+<div id="sample" hidden><img alt=""><p></p></div>
+<label>Presentación<select name="finish"><option>Invitación completa y armada</option><option>Solo cubierta calada</option><option>Quiero comparar opciones</option></select></label>
+</fieldset>
+<div class="two"><label id="qtyWrap">Cantidad<input name="qty" type="number" min="1" step="1" value="1" required></label>
+<label>Fecha deseada <small>Opcional</small><input type="date" name="when"></label></div>
+<label id="deliveryWrap">Punto de entrega<select name="delivery"><option>Por acordar</option><option>Metro Indios Verdes</option><option>Metro Línea 5 amarilla</option><option>Mexicable Línea 1 roja</option></select></label>
+<label><span id="describe">Describe tu idea</span><textarea name="notes" maxlength="700" rows="3"></textarea></label>
+<p class="hint">Te confirmaremos el precio y el tiempo de entrega por mensaje.</p>
+<button type="submit" class="primary">Revisar solicitud <svg><use href="#arrow"/></svg></button>
+</form>
+<div id="review" hidden>
+<p>Copia el texto, pégalo en el chat de atrix y pulsa Enviar. Si tienes un archivo, adjúntalo allí.</p>
+<textarea id="summary" readonly aria-label="Resumen para Messenger"></textarea>
+<button class="primary" id="copy">Copiar solicitud</button>
+<p role="status" id="feedback"></p>
+<a class="primary secondary" target="_blank" rel="noopener noreferrer" href="https://m.me/1558994167288744"><svg><use href="#messenger"/></svg>Abrir Messenger</a>
+<p style="text-align:center;margin-top:12px;font-size:14px">También puedes escribir desde <a style="text-decoration:underline" href="https://www.facebook.com/profile.php?id=61596823786476" target="_blank" rel="noopener noreferrer">Facebook de atrix</a>.</p>
+<button class="edit" id="edit">Editar solicitud</button>
+</div>
+</dialog>
+</body></html>
