@@ -42,6 +42,7 @@ h1{font-size:clamp(37px,3.8vw,52px);margin:15px 0 23px;line-height:1.04}h1:focus
 #swatches [aria-pressed=true]:before{content:"";position:absolute;top:28%;left:41%;width:6px;height:11px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .hint{margin:0 0 19px;font-size:13px;color:var(--muted)}
 #fileHint{margin-top:-9px}#order #svgName{margin-top:0}
+#removeFile{display:block;margin:-12px 0 17px auto;padding:4px 0;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .controls{gap:20px}.controls .primary{flex:1}.config .primary{width:100%;border-radius:9px;min-height:52px}.config .primary svg{width:19px}.back{padding:12px 9px;font-size:14px;font-weight:600}
 #review .secondary{color:white;background:var(--ink);gap:10px;margin-top:11px}
 #review .primary{margin-top:13px}#review p{font-size:15px}#review #feedback{font-size:13px}
@@ -92,6 +93,22 @@ h1{font-size:clamp(37px,3.8vw,52px);margin:15px 0 23px;line-height:1.04}h1:focus
 .dark{color:white;background-color:var(--blue)}
 #studio.dark{background:linear-gradient(#accce010 1px,transparent 1px),linear-gradient(90deg,#accce010 1px,transparent 1px),radial-gradient(ellipse at center,#1e3e4b,#0c202c);background-size:26px 26px,26px 26px,auto}
 .dark #replay{color:var(--ink)}.dark .statusDot{background:var(--sand)}
+#studio:has(#fileView:not([hidden])):after{display:none}
+#fileView{position:absolute;inset:0;display:grid;grid-template-rows:60px minmax(0,1fr) 48px;padding:0 20px}
+.fileTools,#detailView form,.fileCaption{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.fileTools button,#detailView button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:36px;border-radius:20px;font-size:13px;font-weight:550;color:var(--ink);background:var(--paper)}
+#contrast,#detailView button{padding:0 13px}
+#contrast[aria-pressed=true],#zoomFile[aria-pressed=true]{background:var(--sand)}
+.fileTools svg,#detailView svg{width:18px;height:18px}
+#fileImage,#detailView img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;padding:10px;border-radius:9px;pointer-events:none}
+#fileView:has([aria-pressed=true]) img,#fileView:has([aria-pressed=true]) + #detailView img{background:#102733;outline:1px solid #ffffff40}
+.fileCaption{justify-content:space-between;font-size:14px;gap:14px}
+#fileName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dfedf2}
+#canvasSize{flex:none;color:var(--sand);font-weight:600}
+#detailView{width:96vw;height:92dvh;padding:0 14px 14px;background:var(--ink)}
+#detailView form{height:56px}
+#detailCanvas{height:calc(100% - 56px);overflow:auto;border-radius:9px}
+#detailView:has(#zoomFile[aria-pressed=true]) img{width:200%;height:200%}
 #trace{width:100%;height:83%;margin-top:6%;stroke:none}
 .guides{stroke:#b1d7dc99;stroke-width:.85}.laser{stroke:#f3cd91;stroke-width:1.6}
 #engraving{fill:var(--sand);font-family:Caligrafia,cursive}#measure{fill:white}
@@ -108,6 +125,9 @@ h1{font-size:clamp(37px,3.8vw,52px);margin:15px 0 23px;line-height:1.04}h1:focus
  .layout{display:block}#preview{position:static}#studio{height:clamp(270px,65vw,380px)}
  .previewTitle{top:15px;left:15px;font-size:9px}.modes{bottom:9px;padding:3px}.modes button{font-size:12px;padding:6px 12px}
  #replay{top:9px;right:10px;width:34px;height:34px}
+ #fileView{grid-template-rows:46px minmax(0,1fr) 32px;padding:0 10px}
+ .fileTools{gap:6px}.fileTools button{height:32px;min-width:32px;font-size:11px}#contrast{padding:0 9px}
+ .fileCaption{font-size:12px;gap:8px}#fileImage{padding:4px}
  .book{top:47%}.modelInfo{padding:10px 0 0}.modelInfo h2{display:none}.modelInfo p{font-size:13px;text-align:center;margin:0}
  .phase{margin-top:22px}.config input,.config textarea,.config select{font-size:16px}
  .config{padding:0 1px;scroll-margin-top:8px}.config h1{margin:10px 0 16px}

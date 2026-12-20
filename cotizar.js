@@ -37,6 +37,7 @@ function fit(node,text,limit,original){
 }
 function personalize(){
  if(!wedding){
+  if(!byId('fileView').hidden)return;
   const word=v('engrave')||'Valentina';
   byId('engraving').removeAttribute('textLength');
   fit(byId('engraving'),word,143,42);
@@ -106,14 +107,40 @@ function illustrate(){
  else personalize();
 }
 for(const name of ['first','second','event','venue'])fields[name].oninput=illustrate;
-if(wedding)chooseModel();
-else{
+const fileInput=byId('file'),fileImage=byId('fileImage'),detailView=byId('detailView');
+function showExample(){
+ byId('fileView').hidden=true;
+ document.querySelector('.blueprint').hidden=byId('replay').hidden=false;
+ fileImage.removeAttribute('src');
+ byId('contrast').setAttribute('aria-pressed','false');
  byId('liveText').textContent='Ejemplo animado';
  byId('previewName').textContent='Diseño SVG';
- byId('info').textContent='Prueba un texto y una medida en este ejemplo. Tu archivo se usa solo para leer el tamaño del lienzo.';
- fields.engrave.oninput=fields.size.oninput=personalize;
+ byId('info').textContent='Prueba un texto y una medida en el ejemplo o selecciona tu SVG para verlo aquí.';
  byId('trace').classList.add('draw');personalize();
 }
+if(wedding)chooseModel();
+else{
+ fields.engrave.oninput=fields.size.oninput=personalize;
+ showExample();
+}
+byId('contrast').onclick=e=>{
+ const button=e.currentTarget;
+ button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true');
+};
+byId('expandFile').onclick=()=>{
+ detailView.querySelector('img').src=fileImage.src;
+ detailView.showModal();
+};
+byId('zoomFile').onclick=e=>{
+ const canvas=byId('detailCanvas'),button=e.currentTarget;
+ button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true');
+ canvas.scrollLeft=(canvas.scrollWidth-canvas.clientWidth)/2;
+ canvas.scrollTop=(canvas.scrollHeight-canvas.clientHeight)/2;
+};
+detailView.onclose=()=>{
+ byId('zoomFile').setAttribute('aria-pressed','false');
+ detailView.querySelector('img').removeAttribute('src');
+};
 document.fonts.ready.then(personalize);
 window.addEventListener('pageshow',e=>{if(e.persisted)personalize()});
 function formats(){
@@ -134,30 +161,49 @@ function mm(value){
  const n=Number(u[1])*({mm:1,cm:10,in:25.4,pt:25.4/72,pc:25.4/6,px:25.4/96})[(u[2]||'px').toLowerCase()];
  return n>=.01&&Number.isFinite(n)?+n.toFixed(2):null;
 }
-byId('file').onchange=async e=>{
- const rev=++readVersion,file=e.target.files[0],hint=byId('fileHint');
+byId('removeFile').onclick=()=>{
+ fileInput.value='';
+ readFile();
+ fileInput.focus();
+};
+fileInput.onchange=readFile;
+async function readFile(){
+ const rev=++readVersion,file=fileInput.files[0],hint=byId('fileHint');
  if(fields.size.value===fields.size.dataset.auto)fields.size.value='';
  fields.size.dataset.auto='';hint.textContent=fileDefault;
+ byId('removeFile').hidden=!file;
+ showExample();
  if(!file)return;
+ hint.textContent='Preparando la vista previa…';
  try{
   if(file.size>5*1024*1024||!file.name.toLowerCase().endsWith('.svg'))throw Error();
   const src=await file.text();
   if(rev!==readVersion)return;
   if(/<!DOCTYPE|<!ENTITY/i.test(src))throw Error();
   const doc=new DOMParser().parseFromString(src,'image/svg+xml'),root=doc.documentElement;
-  if(root.localName!=='svg'||doc.querySelector('parsererror'))throw Error();
+  if(root.localName!=='svg'||root.namespaceURI!=='http://www.w3.org/2000/svg'||doc.querySelector('parsererror'))throw Error();
+  // Renderizar como imagen aislada, sin insertar el marcado del cliente en la página.
+  fileImage.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(root));
+  await fileImage.decode();
+  if(rev!==readVersion)return;
   const w=mm(root.getAttribute('width')),h=mm(root.getAttribute('height'));
-  if(!w||!h)throw Error();
-  const size=w+' × '+h+' mm';
-  if(!fields.size.value){fields.size.value=size;fields.size.dataset.auto=size}
-  hint.textContent='Lienzo de '+size+'. Verifica la medida final de la pieza y adjunta el SVG en Messenger.';
+  const size=w&&h?w+' × '+h+' mm':'';
+  if(size&&!v('size')){fields.size.value=size;fields.size.dataset.auto=size}
+  document.querySelector('.blueprint').hidden=byId('replay').hidden=true;
+  byId('liveText').textContent='Tu diseño';
+  byId('fileName').textContent=file.name;
+  byId('canvasSize').textContent=size;
+  byId('fileView').hidden=false;
+  byId('info').textContent='El texto y las medidas que indiques se incluirán en tu solicitud. Tu archivo se conserva tal como está.';
+  hint.textContent=(size?'Lienzo de '+size+'. Verifica la medida final de la pieza.':'Indica las medidas si las conoces.')+' Adjunta el SVG en Messenger.';
  }catch{
-  if(rev===readVersion)hint.textContent='No pudimos leer el tamaño del lienzo. Escribe las medidas si las conoces y adjunta el SVG en Messenger.';
+  if(rev!==readVersion)return;
+  fileInput.value='';
+  byId('removeFile').hidden=true;
+  fileImage.removeAttribute('src');
+  hint.textContent=file.size>5*1024*1024?'El archivo supera los 5 MB. Elige un SVG más pequeño.':'No pudimos mostrar el archivo. Elige un SVG válido o indica las medidas y adjúntalo en Messenger.';
  }
-};
-
-const readSize=byId('file').onchange;
-byId('file').onchange=async e=>{await readSize(e);personalize()};
+}
 function show(step,scroll=true){
  page=step;
  const isReview=page===2;
