@@ -143,3 +143,21 @@ h1{font-size:clamp(37px,3.8vw,52px);margin:15px 0 23px;line-height:1.04}h1:focus
  #colors{margin-bottom:19px}
 }
 @media(prefers-reduced-motion:reduce){.flap,.book,.dalia .flap{transition:none;transition-delay:0s}}
+/* Modelo Palma: tarjeta plana calada en madera/MDF 3 mm */
+.palma .book{aspect-ratio:120/170;height:min(70cqh,86cqw);transform:translate(-50%,-50%) rotate(-3deg);filter:drop-shadow(5px 11px 14px #2f1b0a4d)}
+.palma[data-mode=open] .book{height:min(70cqh,82cqw);transform:translate(-50%,-50%) perspective(1400px) rotateY(-18deg) rotateX(8deg) rotate(-1deg)}
+.palma[data-mode=detail] .book{height:min(76cqh,94cqw);transform:translate(-50%,-50%) rotate(0deg)}
+.palma .flap{display:none}
+.palma .backboard{inset:0;background:#44200a;transform:translate(2.6px,4px);box-shadow:none;mask:var(--palma-mask) center/100% 100% no-repeat;-webkit-mask:var(--palma-mask) center/100% 100% no-repeat}
+.palma[data-mode=open] .backboard{transform:translate(6.5px,5.2px)}
+.palma[data-mode=detail] .backboard{transform:translate(1.8px,2.8px)}
+.palma .insert{inset:0;box-shadow:none;mask:var(--palma-mask) center/100% 100% no-repeat;-webkit-mask:var(--palma-mask) center/100% 100% no-repeat}
+.palma .printed{inset:0;background:linear-gradient(135deg,#fff4d945,#0000 52%,#3a1c0838),var(--stock);transition:background-color .42s}
+.palma .printed:before{content:'';position:absolute;inset:0;background:url(media/palma-madera.webp) center/cover;opacity:.52;mix-blend-mode:multiply;pointer-events:none}
+.desk.palma[data-mode=detail] .printed{background:linear-gradient(135deg,#fff4d945,#0000 52%,#3a1c0838),var(--stock);outline:none}
+.desk.palma .full{display:inline}
+.palma .calligraphy{fill:color-mix(in srgb,var(--stock) 18%,#2a1205);transform:translateY(2.5px)}
+.palma #firstText,.palma #lastText{font-family:var(--serif);font-weight:600;letter-spacing:.7px}
+.palma .amp{fill:color-mix(in srgb,var(--stock) 20%,#3c1b09);font:italic 7.6px Georgia}
+.palma .dateMark{stroke:color-mix(in srgb,var(--stock) 25%,#3c1b09);fill:color-mix(in srgb,var(--stock) 25%,#3c1b09)}
+#swatches{flex-wrap:wrap}

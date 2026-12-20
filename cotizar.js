@@ -4,14 +4,15 @@ const catalog = [
   ['Olivo','Ramas de olivo en verde salvia.','Dos solapas con una corona de hojas y tarjeta de 12 × 17 cm a doble cara.'],
   ['Umbral','Geometría en azul petróleo.','Dos solapas de inspiración art déco y tarjeta de 12 × 17 cm a doble cara.'],
   ['Luna','Luna y estrellas en tono vino.','Dos solapas con motivos celestes y tarjeta de 12 × 17 cm a doble cara.'],
-  ['Dalia','Encaje floral con bolsillo interior.','Carpeta con invitación de 12 × 17 cm y tarjetas de información y confirmación.']
+  ['Dalia','Encaje floral con bolsillo interior.','Carpeta con invitación de 12 × 17 cm y tarjetas de información y confirmación.'],
+  ['Palma','Hojas de palma caladas en madera.','Invitación plana de 12 × 17 cm en madera o MDF de 3 mm con follaje calado y texto grabado a láser.']
 ];
 const form=byId('request'),fields=form.elements,params=new URLSearchParams(location.search);
 const wedding=params.get('tipo')!=='svg',book=byId('book'),desk=document.querySelector('.desk');
 const prefersStill=matchMedia('(prefers-reduced-motion: reduce)');
 const v=key=>fields[key].value.trim();
-const colors=[['Vino','#751734'],['Azul petróleo','#173c4b'],['Verde salvia','#68785f'],['Rosa antiguo','#b76f72'],['Terracota','#a45138'],['Grafito','#383a44']];
-const defaults={Dalia:0,Luna:0,Umbral:1,Olivo:2};
+const colors=[['Vino','#751734'],['Azul petróleo','#173c4b'],['Verde salvia','#68785f'],['Rosa antiguo','#b76f72'],['Terracota','#a45138'],['Grafito','#383a44'],['MDF natural','#d8b07a'],['Nogal claro','#a87549']];
+const defaults={Dalia:0,Luna:0,Umbral:1,Olivo:2,Palma:6};
 const initial=catalog.find(([name])=>name.toLowerCase()===(params.get('modelo')||'').toLowerCase());
 fields.model.value=initial?initial[0]:'Dalia';
 byId(wedding?'weddingLink':'svgLink').setAttribute('aria-current','page');
@@ -42,14 +43,15 @@ function personalize(){
   fit(byId('measure'),v('size')||'10 × 10 cm',350,14);
   return;
  }
- const model=v('model')||'Dalia',long=model==='Dalia'||mode==='detail';
- const size=['Luna','Dalia'].includes(model)?17:14;
- fit(byId('firstText'),v('first')||'Elena',long?92:47,size);
- fit(byId('lastText'),v('second')||'Mateo',long?92:47,size);
- fit(byId('venueText'),v('venue')||'Jardín Magnolia',76,6.7);
+ const model=v('model')||'Dalia',isPalma=model==='Palma',long=model==='Dalia'||isPalma||mode==='detail';
+ const size=isPalma?12.8:['Luna','Dalia'].includes(model)?17:14;
+ const firstRaw=v('first')||'Elena',secondRaw=v('second')||'Mateo';
+ fit(byId('firstText'),isPalma?firstRaw.toUpperCase():firstRaw,isPalma?74:long?92:47,size);
+ fit(byId('lastText'),isPalma?secondRaw.toUpperCase():secondRaw,isPalma?74:long?92:47,size);
+ fit(byId('venueText'),v('venue')||'Jardín Magnolia',isPalma?72:76,isPalma?5.9:6.7);
  const date=new Date((v('event')||'2027-10-16')+'T12:00:00');
  byId('weekday').textContent=date.toLocaleDateString('es-MX',{weekday:'long'}).toUpperCase();
- fit(byId('eventText'),date.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),95,7.6);
+ fit(byId('eventText'),date.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),isPalma?82:95,isPalma?6.4:7.6);
 }
 function view(next){
  clearTimeout(timer);mode=next;desk.dataset.mode=mode;
@@ -82,10 +84,18 @@ colors.forEach(([name,color],i)=>{
  b.onclick=()=>{paint(i);if(mode==='detail')view('open')};byId('swatches').append(b);
 });
 function chooseModel(){
- const key=v('model')||'Dalia',k=key.toLowerCase();
- book.dataset.style=k;desk.classList.toggle('dalia',key==='Dalia');
- for(const side of ['l','r'])book.style.setProperty('--'+side,'url("./media/'+k+'-'+(side==='r'&&k==='dalia'?'l':side)+'.webp")');
- book.style.setProperty('--art','url("./media/'+(k==='dalia'?'rosa0':k+'-arte')+'.webp")');
+ const key=v('model')||'Dalia',k=key.toLowerCase(),isPalma=key==='Palma';
+ book.dataset.style=k;desk.classList.toggle('dalia',key==='Dalia');desk.classList.toggle('palma',isPalma);
+ if(isPalma){
+  book.style.setProperty('--palma-mask','url("./media/palma-mask.webp")');
+  book.style.setProperty('--art','none');
+ }else{
+  for(const side of ['l','r'])book.style.setProperty('--'+side,'url("./media/'+k+'-'+(side==='r'&&k==='dalia'?'l':side)+'.webp")');
+  book.style.setProperty('--art','url("./media/'+(k==='dalia'?'rosa0':k+'-arte')+'.webp")');
+ }
+ const labels=isPalma?['Mesa','Ángulo','Detalle']:['Cerrada','Abierta','Tarjeta'];
+ document.querySelectorAll('.modes button').forEach((b,i)=>{b.textContent=labels[i]});
+ if(byId('colorLabel'))byId('colorLabel').textContent=isPalma?'Tono de madera / material':'Color de la cubierta';
  byId('previewName').textContent=v('model')||'Ejemplo · Dalia';
  byId('info').textContent=catalog.find(([name])=>name===key)[2];
  paint(defaults[key]);unfold();
@@ -176,7 +186,8 @@ form.onsubmit=e=>{
  const msg=['¡Hola, atrix! Me gustaría cotizar '+(wedding?'invitaciones de boda.':'un proyecto de diseño SVG.')];
  const line=(key,val)=>{if(val)msg.push(key+' · '+val)};
  if(wedding){
-  line('Modelo',v('model')||'Quiero asesoría');line('Color de cubierta',colors[colorNumber][0]);
+  const isPalma=v('model')==='Palma';
+  line('Modelo',v('model')||'Quiero asesoría');line(isPalma?'Acabado':'Color de cubierta',colors[colorNumber][0]);
   line('Nombres',[v('first'),v('second')].filter(Boolean).join(' y '));
   line('Fecha de la boda',dateMX(v('event')));line('Lugar',v('venue'));line('Presentación',v('finish'));
  }else{

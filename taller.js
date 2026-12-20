@@ -4,7 +4,8 @@ const catalog = [
   ['Olivo','Ramas de olivo en verde salvia.','Dos solapas con una corona de hojas y tarjeta de 12 × 17 cm a doble cara.'],
   ['Umbral','Geometría en azul petróleo.','Dos solapas de inspiración art déco y tarjeta de 12 × 17 cm a doble cara.'],
   ['Luna','Luna y estrellas en tono vino.','Dos solapas con motivos celestes y tarjeta de 12 × 17 cm a doble cara.'],
-  ['Dalia','Encaje floral con bolsillo interior.','Carpeta con invitación de 12 × 17 cm y tarjetas de información y confirmación.']
+  ['Dalia','Encaje floral con bolsillo interior.','Carpeta con invitación de 12 × 17 cm y tarjetas de información y confirmación.'],
+  ['Palma','Hojas de palma caladas en madera.','Invitación plana de 12 × 17 cm en madera o MDF de 3 mm con follaje calado y texto grabado a láser.']
 ];
 const gallery=byId('gallery');
 let activeModel='';
